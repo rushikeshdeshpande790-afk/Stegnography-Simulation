@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Steganography - LSB Technique</title>
+    <meta name="description"
+        content="Hide secret messages inside images using Least Significant Bit (LSB) steganography technique">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🔒 Image Steganography</h1>
+            <p class="subtitle">Hide Secret Messages Using LSB Technique</p>
+        </header>
+
+        <main>
+            <!-- Instructions Section -->
+            <section class="info-section">
+                <h2>ℹ️ How It Works</h2>
+                <p>This tool uses the <strong>Least Significant Bit (LSB)</strong> technique to hide text messages
+                    inside images. The secret message is converted to binary and embedded into the least significant
+                    bits of the RGB pixel values, making it invisible to the human eye.</p>
+            </section>
+
+            <!-- Encoding Section -->
+            <section class="encode-section">
+                <h2>📝 Encode Message</h2>
+
+                <div class="input-group">
+                    <label for="imageInput">
+                        <strong>1. Select Image (PNG or JPG)</strong>
+                    </label>
+                    <input type="file" id="imageInput" accept="image/png,image/jpeg,image/jpg" />
+                    <small>Choose an image to hide your message in</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="messageInput">
+                        <strong>2. Enter Secret Message</strong>
+                    </label>
+                    <textarea id="messageInput" placeholder="Type your secret message here..." rows="4"></textarea>
+                    <small id="messageInfo">Message length: 0 characters</small>
+                </div>
+
+                <button id="encodeBtn" class="btn btn-primary">
+                    🔐 Encode Message into Image
+                </button>
+
+                <div id="statusMessage" class="status-message"></div>
+            </section>
+
+            <!-- Preview Section -->
+            <section class="preview-section" id="previewSection" style="display: none;">
+                <h2>🖼️ Image Comparison</h2>
+
+                <div class="image-comparison">
+                    <div class="image-box">
+                        <h3>Original Image</h3>
+                        <canvas id="originalCanvas"></canvas>
+                        <small id="originalInfo"></small>
+                        <small id="originalSize" class="file-size"></small>
+                    </div>
+
+                    <div class="image-box">
+                        <h3>Stego Image (with hidden message)</h3>
+                        <canvas id="stegoCanvas"></canvas>
+                        <small id="stegoInfo"></small>
+                        <small id="stegoSize" class="file-size"></small>
+                    </div>
+                </div>
+
+                <div class="download-section">
+                    <p class="success-message">✅ Message successfully hidden! The images look identical to the human
+                        eye.</p>
+                    <button id="downloadBtn" class="btn btn-success">
+                        💾 Download Stego Image
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Academic Micro-Project | LSB Steganography Demonstration</p>
+        </footer>
+    </div>
+
+    <!-- Hidden canvas for image processing -->
+    <canvas id="hiddenCanvas" style="display: none;"></canvas>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
